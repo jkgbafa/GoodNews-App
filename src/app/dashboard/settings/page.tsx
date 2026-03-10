@@ -1,5 +1,5 @@
 import PageContainer from '@/components/layout/page-container';
-import { IconSettings } from '@tabler/icons-react';
+import SettingsClient from '@/features/settings/components/settings-client';
 
 export const metadata = {
   title: 'Settings - GoodNews'
@@ -9,21 +9,9 @@ export default function SettingsPage() {
   return (
     <PageContainer
       pageTitle='Settings'
-      pageDescription='Configure your account preferences, API keys, and platform settings.'
+      pageDescription='Configure API keys, model preferences, and module defaults.'
     >
-      <div className='flex flex-1 flex-col items-center justify-center gap-4 py-20'>
-        <div className='flex h-16 w-16 items-center justify-center rounded-2xl bg-cyan-500/10'>
-          <IconSettings className='h-8 w-8 text-cyan-400' />
-        </div>
-        <h3 className='text-lg font-medium text-zinc-200'>Settings</h3>
-        <p className='max-w-md text-center text-sm text-zinc-500'>
-          Manage YouTube channel configurations, API keys, thumbnail style
-          presets, default generation parameters, and team member access.
-        </p>
-        <div className='mt-2 rounded-full border border-cyan-500/20 bg-cyan-500/5 px-4 py-1.5 text-xs font-medium text-cyan-400'>
-          Coming in Phase 2
-        </div>
-      </div>
+      <SettingsClient />
     </PageContainer>
   );
 }
