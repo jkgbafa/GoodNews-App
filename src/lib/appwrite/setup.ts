@@ -232,8 +232,7 @@ async function main() {
         type: 'enum',
         key: 'role',
         elements: ['admin', 'creator'],
-        required: true,
-        default: 'creator'
+        required: true
       },
       { type: 'string', key: 'preferences', size: 5000 }
     ],
@@ -280,14 +279,13 @@ async function main() {
         required: true
       },
       { type: 'string', key: 'user_id', size: 50, required: true },
-      { type: 'string', key: 'settings', size: 10000 },
-      { type: 'string', key: 'output_meta', size: 10000 },
+      { type: 'string', key: 'settings', size: 5000 },
+      { type: 'string', key: 'output_meta', size: 5000 },
       {
         type: 'enum',
         key: 'status',
         elements: ['pending', 'processing', 'completed', 'failed'],
-        required: true,
-        default: 'pending'
+        required: true
       },
       {
         type: 'enum',
@@ -402,20 +400,19 @@ async function main() {
   // 3. Create Storage Buckets
   console.log('\nCreating storage buckets...');
 
-  await createBucket(BUCKETS.BOOK_LIBRARY, 'Book Library', 200 * 1024 * 1024); // 200MB for PDFs
-  await createBucket(BUCKETS.PHOTO_ARCHIVE, 'Photo Archive', 50 * 1024 * 1024); // 50MB
-  await createBucket(BUCKETS.CLIP_OUTPUTS, 'Clip Outputs', 500 * 1024 * 1024); // 500MB for video
-  await createBucket(
-    BUCKETS.GRAPHIC_OUTPUTS,
-    'Graphic Outputs',
-    50 * 1024 * 1024
-  );
+  // Note: Appwrite max file size limit is 30MB (30,000,000 bytes) by default
+  // Can be increased by setting _APP_STORAGE_LIMIT in Appwrite env
+  const MAX_FILE_SIZE = 30_000_000; // 30MB
+  await createBucket(BUCKETS.BOOK_LIBRARY, 'Book Library', MAX_FILE_SIZE);
+  await createBucket(BUCKETS.PHOTO_ARCHIVE, 'Photo Archive', MAX_FILE_SIZE);
+  await createBucket(BUCKETS.CLIP_OUTPUTS, 'Clip Outputs', MAX_FILE_SIZE);
+  await createBucket(BUCKETS.GRAPHIC_OUTPUTS, 'Graphic Outputs', MAX_FILE_SIZE);
   await createBucket(
     BUCKETS.THUMBNAIL_OUTPUTS,
     'Thumbnail Outputs',
-    50 * 1024 * 1024
+    MAX_FILE_SIZE
   );
-  await createBucket(BUCKETS.TEMP_UPLOADS, 'Temp Uploads', 500 * 1024 * 1024);
+  await createBucket(BUCKETS.TEMP_UPLOADS, 'Temp Uploads', MAX_FILE_SIZE);
 
   console.log('\n=== Setup Complete! ===\n');
   console.log('Collections: 8');
