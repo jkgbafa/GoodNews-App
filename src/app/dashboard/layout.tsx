@@ -6,7 +6,6 @@ import { InfobarProvider } from '@/components/ui/infobar';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
 import { getLoggedInUser } from '@/lib/appwrite/server';
 
 export const metadata: Metadata = {
@@ -23,20 +22,17 @@ export default async function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Auth check: redirect to sign-in if no session
+  // Try to get logged-in user (optional — auth disabled for dev)
   const user = await getLoggedInUser();
-  if (!user) {
-    redirect('/auth/sign-in');
-  }
 
   // Persisting the sidebar state in the cookie.
   const cookieStore = await cookies();
   const defaultOpen = cookieStore.get('sidebar_state')?.value === 'true';
 
-  // Pass user info to sidebar
+  // Pass user info to sidebar (fallback for unauthenticated)
   const sidebarUser = {
-    name: user.name || '',
-    email: user.email || ''
+    name: user?.name || 'Guest',
+    email: user?.email || ''
   };
 
   return (
